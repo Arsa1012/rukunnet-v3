@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Warga - RUKUNNET</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+         :root {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        body {
+            background-color: #020617;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .bg-animated-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.06) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(79, 70, 229, 0.07) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        
+        .glass-input {
+            background: rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-input:focus {
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between">
+
+    <div class="bg-animated-mesh"></div>
+
+    <header class="w-full bg-slate-900/60 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500/20 text-emerald-400 p-2 rounded-xl border border-emerald-500/30">
+                    <i class="fa-solid fa-house-user"></i>
+                </div>
+                <span class="text-xl font-black tracking-wider text-white">PORTAL<span class="text-emerald-400">WARGA</span></span>
+            </div>
+            <a href="index.html" class="text-xs bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 px-4 py-2 rounded-xl border border-slate-700 transition duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-power-off"></i> Keluar
+            </a>
+        </div>
+    </header>
+
+    <main class="w-full max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-2 gap-8 my-auto z-10">
+        <!-- Form Surat -->
+        <div class="glass-card p-6 md:p-8 rounded-3xl border border-slate-800/80 space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                <span class="text-2xl text-emerald-400"><i class="fa-solid fa-file-signature"></i></span>
+                <div>
+                    <h2 class="text-xl font-bold text-white">Pengajuan Surat Mandiri</h2>
+                    <p class="text-xs text-slate-400">Kirim data permohonan surat pengantar RT/RW secara instan</p>
+                </div>
+            </div>
+
+            <form id="formSurat" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Nama Lengkap Pemohon</label>
+                    <input type="text" id="namaSurat" value="Ade Irawan" class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Nomor WhatsApp Aktif</label>
+                    <input type="tel" id="waSurat" value="083148155991" class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Jenis Klasifikasi Surat</label>
+                    <select id="jenisSurat" class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900">
+                        <option value="Surat Pengantar KTP">Surat Pengantar KTP Baru / Perpanjangan</option>
+                        <option value="Surat Keterangan Domisili">Surat Keterangan Domisili Tinggal</option>
+                        <option value="Surat Pengantar Nikah">Surat Pengantar Pernikahan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Alasan / Keperluan Deskriptif</label>
+                    <textarea id="keperluanSurat" rows="2" placeholder="Tuliskan alasan pengajuan secara jelas..." class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900" required></textarea>
+                </div>
+
+                <!-- Input Lampiran Surat (Kamera + Upload Galeri) -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Lampiran Dokumen / Foto Pendukung</label>
+                    <input type="file" id="fileSurat" accept="image/*" capture="environment" class="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer">
+                    <div id="previewSurat" class="mt-2 hidden">
+                        <img id="imgSurat" class="w-24 h-24 object-cover rounded-lg border border-slate-700">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-500 text-slate-950 font-bold py-3 rounded-xl shadow-lg hover:bg-emerald-400 transition cursor-pointer text-sm">
+                    <i class="fa-solid fa-paper-plane mr-1"></i> Submit Permohonan Surat
+                </button>
+            </form>
+        </div>
+
+        <!-- Form Pengaduan -->
+        <div class="glass-card p-6 md:p-8 rounded-3xl border border-slate-800/80 space-y-6">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                <span class="text-2xl text-rose-400"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <div>
+                    <h2 class="text-xl font-bold text-white">Pusat Pengaduan & Aspirasi</h2>
+                    <p class="text-xs text-slate-400">Laporkan kendala fasilitas umum lingkungan sekitar Anda</p>
+                </div>
+            </div>
+
+            <form id="formPengaduan" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-2">Nama Pelapor</label>
+                        <input type="text" id="namaPengaduan" value="Ine Wulandari" class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-2">Tingkat Urgensi Masalah</label>
+                        <select id="urgensiPengaduan" class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900">
+                            <option value="Rendah">🟢 Rendah</option>
+                            <option value="Sedang">🟡 Sedang</option>
+                            <option value="Tinggi">🔴 Tinggi</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Nomor WhatsApp Pelapor</label>
+                    <input type="tel" id="waPengaduan" value="083148155991" class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Judul Laporan</label>
+                    <input type="text" id="judulPengaduan" placeholder="Contoh: Lampu Jalan Mati / Jalan Rusak" class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Kronologi Singkat Kejadian</label>
+                    <textarea id="deskripsiPengaduan" rows="2" placeholder="Jelaskan detail permasalahan..." class="w-full glass-input text-white rounded-xl px-4 py-3 text-sm bg-slate-900" required></textarea>
+                </div>
+
+                <!-- Input Bukti Pengaduan (Kamera + Upload Galeri) -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-2">Foto Bukti Kerusakan Lingkungan</label>
+                    <input type="file" id="filePengaduan" accept="image/*" capture="environment" class="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer">
+                    <div id="previewPengaduan" class="mt-2 hidden">
+                        <img id="imgPengaduan" class="w-24 h-24 object-cover rounded-lg border border-slate-700">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-rose-500 text-white font-bold py-3 rounded-xl shadow-lg hover:bg-rose-400 transition cursor-pointer text-sm">
+                    <i class="fa-solid fa-bullhorn mr-1"></i> Kirim Laporan Masalah
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="w-full text-center py-4 text-xs text-slate-700 z-10 border-t border-slate-900/60">
+        Portal Pelayanan Digital Terbuka RUKUNNET.
+    </footer>
+
+    <script>
+        // Memastikan inisialisasi awal localStorage agar data array tidak kosong saat awal digunakan
+        if (!localStorage.getItem('dataSurat')) localStorage.setItem('dataSurat', JSON.stringify([]));
+        if (!localStorage.getItem('dataPengaduan')) localStorage.setItem('dataPengaduan', JSON.stringify([]));
+
+        let base64Surat = "";
+        let base64Pengaduan = "";
+
+        // Fungsi pemroses gambar untuk form Surat
+        document.getElementById('fileSurat').addEventListener('change', function(e) {
+            let reader = new FileReader();
+            reader.onload = function() {
+                base64Surat = reader.result;
+                document.getElementById('imgSurat').src = base64Surat;
+                document.getElementById('previewSurat').classList.remove('hidden');
+            }
+            if (e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
+        });
+
+        // Fungsi pemroses gambar untuk form Pengaduan
+        document.getElementById('filePengaduan').addEventListener('change', function(e) {
+            let reader = new FileReader();
+            reader.onload = function() {
+                base64Pengaduan = reader.result;
+                document.getElementById('imgPengaduan').src = base64Pengaduan;
+                document.getElementById('previewPengaduan').classList.remove('hidden');
+            }
+            if (e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
+        });
+
+        // Simpan Form Surat ke Local Storage
+        document.getElementById('formSurat').addEventListener('submit', (e) => {
+            e.preventDefault();
+            let suratArr = JSON.parse(localStorage.getItem('dataSurat'));
+            suratArr.push({
+                id: Date.now(),
+                nama: document.getElementById('namaSurat').value,
+                whatsapp: document.getElementById('waSurat').value,
+                jenis: document.getElementById('jenisSurat').value,
+                keperluan: document.getElementById('keperluanSurat').value,
+                foto: base64Surat, // Menyimpan teks base64 gambar
+                status: 'Pending',
+                tanggal: new Date().toLocaleDateString('id-ID')
+            });
+            localStorage.setItem('dataSurat', JSON.stringify(suratArr));
+            alert('Permohonan Surat Anda sukses diajukan ke sistem!');
+            document.getElementById('formSurat').reset();
+            document.getElementById('previewSurat').classList.add('hidden');
+            base64Surat = "";
+        });
+
+        // Simpan Form Pengaduan ke Local Storage
+        document.getElementById('formPengaduan').addEventListener('submit', (e) => {
+            e.preventDefault();
+            let pengaduanArr = JSON.parse(localStorage.getItem('dataPengaduan'));
+            pengaduanArr.push({
+                id: Date.now(),
+                nama: document.getElementById('namaPengaduan').value,
+                whatsapp: document.getElementById('waPengaduan').value,
+                judul: document.getElementById('judulPengaduan').value,
+                deskripsi: document.getElementById('deskripsiPengaduan').value,
+                foto: base64Pengaduan, // Menyimpan teks base64 gambar
+                urgensi: document.getElementById('urgensiPengaduan').value,
+                status: 'Pending',
+                tanggal: new Date().toLocaleDateString('id-ID')
+            });
+            localStorage.setItem('dataPengaduan', JSON.stringify(pengaduanArr));
+            alert('Laporan pengaduan sukses terekam dalam sistem!');
+            document.getElementById('formPengaduan').reset();
+            document.getElementById('previewPengaduan').classList.add('hidden');
+            base64Pengaduan = "";
+        });
+    </script>
+</body>
+
+</html>

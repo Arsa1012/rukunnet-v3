@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - RUKUNNET</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+         :root {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        body {
+            background-color: #020617;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between">
+
+    <header class="w-full bg-slate-900/60 backdrop-blur-xl border-b border-slate-800/80 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-500/20 text-indigo-400 p-2 rounded-xl border border-indigo-500/30">
+                    <i class="fa-solid fa-toolbox"></i>
+                </div>
+                <span class="text-xl font-black tracking-wider text-white">PANEL<span class="text-indigo-400">ADMIN</span></span>
+            </div>
+            <a href="index.html" class="text-xs bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-300 px-4 py-2 rounded-xl border border-slate-700 transition duration-300 flex items-center gap-2">
+                <i class="fa-solid fa-power-off"></i> Logout
+            </a>
+        </div>
+    </header>
+
+    <main class="w-full max-w-7xl mx-auto px-4 py-8 space-y-10 z-10 my-auto">
+        <!-- Tabel Pengajuan Surat -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800/80">
+            <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2 border-b border-slate-800 pb-3">
+                <span class="text-emerald-400"><i class="fa-solid fa-file-invoice"></i></span> Berkas Pengajuan Surat
+            </h2>
+            <div class="overflow-x-auto w-full">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="text-slate-400 text-xs uppercase bg-slate-900/50 border-b border-slate-800">
+                            <th class="p-3">Nama Pemohon</th>
+                            <th class="p-3">No. WhatsApp</th>
+                            <th class="p-3">Jenis Dokumen</th>
+                            <th class="p-3">Lampiran Foto</th>
+                            <th class="p-3">Status Kontrol</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelSurat" class="text-xs text-slate-300 divide-y divide-slate-900"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tabel Laporan Pengaduan -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800/80">
+            <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2 border-b border-slate-800 pb-3">
+                <span class="text-rose-400"><i class="fa-solid fa-map-pin"></i></span> Berkas Laporan Pengaduan & Aspirasi
+            </h2>
+            <div class="overflow-x-auto w-full">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="text-slate-400 text-xs uppercase bg-slate-900/50 border-b border-slate-800">
+                            <th class="p-3">Pelapor</th>
+                            <th class="p-3">No. WhatsApp</th>
+                            <th class="p-3">Urgensi</th>
+                            <th class="p-3">Topik Laporan</th>
+                            <th class="p-3">Foto Bukti</th>
+                            <th class="p-3">Aksi Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelPengaduan" class="text-xs text-slate-300 divide-y divide-slate-900"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full text-center py-4 text-xs text-slate-700 border-t border-slate-900/60">
+        Pusat Manajemen Log Data RUKUNNET Administrator.
+    </footer>
+
+    <script>
+        function loadData() {
+            // Render Tabel Data Surat Warga
+            const dataSurat = JSON.parse(localStorage.getItem('dataSurat')) || [];
+            const tSurat = document.getElementById('tabelSurat');
+            tSurat.innerHTML = '';
+            dataSurat.forEach((item, index) => {
+                let imgTag = item.foto ? `<img src="${item.foto}" class="w-10 h-10 object-cover rounded-md border border-slate-700">` : `<span class="text-slate-600">Tidak ada</span>`;
+                tSurat.innerHTML += `
+                    <tr class="hover:bg-slate-900/30 transition">
+                        <td class="p-3 font-semibold text-white">${item.nama}</td>
+                        <td class="p-3 text-indigo-400 font-mono">${item.whatsapp}</td>
+                        <td class="p-3 text-emerald-400">${item.jenis}</td>
+                        <td class="p-3">${imgTag}</td>
+                        <td class="p-3">
+                            <select onchange="updateStatus(${index}, 'surat', this.value)" class="bg-slate-950 border border-slate-800 text-slate-300 rounded px-2 py-1 text-xs">
+                                <option value="Pending" ${item.status==='Pending'?'selected':''}>⏳ Pending</option>
+                                <option value="Diproses" ${item.status==='Diproses'?'selected':''}>⚙️ Diproses</option>
+                                <option value="Selesai" ${item.status==='Selesai'?'selected':''}>✅ Selesai</option>
+                            </select>
+                        </td>
+                    </tr>`;
+            });
+
+            // Render Tabel Data Pengaduan Warga
+            const dataPengaduan = JSON.parse(localStorage.getItem('dataPengaduan')) || [];
+            const tPengaduan = document.getElementById('tabelPengaduan');
+            tPengaduan.innerHTML = '';
+            dataPengaduan.forEach((item, index) => {
+                let imgTag = item.foto ? `<img src="${item.foto}" class="w-10 h-10 object-cover rounded-md border border-slate-700">` : `<span class="text-slate-600">Tidak ada</span>`;
+                tPengaduan.innerHTML += `
+                    <tr class="hover:bg-slate-900/30 transition">
+                        <td class="p-3 font-semibold text-white">${item.nama}</td>
+                        <td class="p-3 text-indigo-400 font-mono">${item.whatsapp}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 text-[10px] rounded font-bold bg-slate-800 text-amber-400">${item.urgensi}</span></td>
+                        <td class="p-3 font-medium text-slate-200">${item.judul}</td>
+                        <td class="p-3">${imgTag}</td>
+                        <td class="p-3">
+                            <select onchange="updateStatus(${index}, 'pengaduan', this.value)" class="bg-slate-950 border border-slate-800 text-slate-300 rounded px-2 py-1 text-xs">
+                                <option value="Pending" ${item.status==='Pending'?'selected':''}>⏳ Pending</option>
+                                <option value="Diproses" ${item.status==='Diproses'?'selected':''}>⚙️ Diproses</option>
+                                <option value="Selesai" ${item.status==='Selesai'?'selected':''}>✅ Selesai</option>
+                            </select>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function updateStatus(index, tipe, val) {
+            // Pengiriman teks asli langsung tertuju ke WhatsApp Anda (083148155991) menggunakan format internasional
+            let nomorTujuanAnda = "6283148155991";
+            let teksPesan = "";
+
+            if (tipe === 'surat') {
+                let data = JSON.parse(localStorage.getItem('dataSurat'));
+                data[index].status = val;
+                localStorage.setItem('dataSurat', JSON.stringify(data));
+
+                teksPesan = `🤖 *RUKUNNET SYSTEM NOTIFICATION*\n\nYth. Bapak/Ibu *${data[index].nama}*,\n\nPermohonan dokumen *${data[index].jenis}* Anda telah diperbarui oleh Admin RT/RW.\n\n📌 *Status Saat Ini:* ${val}\n📅 *Tanggal Update:* ${new Date().toLocaleDateString('id-ID')}\n\nTerima kasih atas kerja samanya.`;
+            } else {
+                let data = JSON.parse(localStorage.getItem('dataPengaduan'));
+                data[index].status = val;
+                localStorage.setItem('dataPengaduan', JSON.stringify(data));
+
+                teksPesan = `🤖 *RUKUNNET SYSTEM NOTIFICATION*\n\nHalo *${data[index].nama}*,\n\nLaporan pengaduan Anda mengenai *${data[index].judul}* sedang ditinjau.\n\n📌 *Status Penanganan:* ${val}\n⚠️ *Tingkat Urgensi:* ${data[index].urgensi}\n\nTim lapangan akan segera menindaklanjuti.`;
+            }
+
+            loadData();
+
+            // MEMBUKA APLIKASI WHATSAPP SECARA OTOMATIS KE NOMOR ANDA
+            let urlWhatsApp = `https://api.whatsapp.com/send?phone=${nomorTujuanAnda}&text=${encodeURIComponent(teksPesan)}`;
+            window.open(urlWhatsApp, '_blank');
+        }
+        window.onload = loadData;
+    </script>
+</body>
+
+</html>
